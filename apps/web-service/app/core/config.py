@@ -1,14 +1,9 @@
-from pathlib import Path
-
 from pydantic_settings import BaseSettings
-
-# env文件的位置：仓库根目录（不依赖当前工作目录）
-ENV_FILE = Path(__file__).resolve().parents[4] / ".env"
 
 
 class _BaseSettingsWithEnv(BaseSettings):
     # 配置读取方式
-    model_config = {"env_file": ENV_FILE, "extra": "ignore"}  # env文件的位置
+    model_config = {"env_file": ".env", "extra": "ignore"}  # env文件的位置
 
 
 # 通用配置
