@@ -1,0 +1,23 @@
+[project]
+name = "duyi-service"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "web-service",
+]
+
+[tool.uv.workspace]
+members = [
+    "packages/*",
+    "apps/*"
+]
+
+[tool.uv.sources]
+web-service = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "debugpy>=1.8.22",
+]
